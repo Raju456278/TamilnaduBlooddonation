@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Delete Blood Bank Inventory | Admin Dashboard{% endblock %}
+{% block content %}
+<section class="admin-entry-page">
+    <header class="admin-entry-heading">
+        <p class="eyebrow">Staff management</p>
+        <h1>Delete blood bank inventory</h1>
+        <p>Confirm removal of {{ inventory.blood_group }} stock at {{ inventory.hospital.name }}.</p>
+    </header>
+    <div class="admin-entry-panel">
+        <p><strong>{{ inventory.units_available }} units</strong> · {{ inventory.hospital.get_district_display|title }}</p>
+        <form method="post" class="entry-actions">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Delete inventory</button>
+            <a class="btn btn-outline-secondary" href="{% url 'dashboard:admin_table' section='inventory' %}">Cancel</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

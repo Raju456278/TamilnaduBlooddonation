@@ -1,0 +1,3 @@
+Django check: no issues
+Homepage: 200 OK
+Register/Login links: working

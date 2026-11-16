@@ -1,0 +1,19 @@
+<div class="clearable-file-input">
+    {% if widget.is_initial %}
+        <div class="current-file-row">
+            <span>{{ widget.initial_text }}:</span>
+            <a href="{{ widget.value.url }}">{{ widget.value.name }}</a>
+        </div>
+    {% endif %}
+
+    {% if widget.is_initial %}
+        <label class="clear-checkbox" for="{{ widget.checkbox_id }}">
+            <input type="checkbox" name="{{ widget.checkbox_name }}" id="{{ widget.checkbox_id }}" {% if widget.attrs.disabled %}disabled{% endif %}>
+            {{ widget.clear_checkbox_label }}
+        </label>
+    {% endif %}
+
+    <div class="file-input-row">
+        <input type="file" name="{{ widget.name }}" id="{{ widget.id }}" {% include "django/forms/widgets/attrs.html" %}>
+    </div>
+</div>

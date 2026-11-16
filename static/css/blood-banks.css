@@ -1,0 +1,24 @@
+.blood-bank-directory{width:min(calc(100% - 48px),1040px);margin:0 auto;padding:58px 0 76px}
+.blood-bank-directory .directory-heading{max-width:680px;margin-bottom:32px}
+.blood-bank-directory .eyebrow{margin:0 0 14px;color:#d9293f;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.blood-bank-directory h1{margin:0 0 12px;color:#17232d;font:800 clamp(2.5rem,5vw,4.5rem)/1 'Manrope',sans-serif;letter-spacing:-.05em}
+.blood-bank-directory .directory-heading>p:last-child{margin:0;color:#52606a;line-height:1.65}
+.blood-bank-directory .directory-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 28px}
+.blood-bank-directory .directory-filters label{font-weight:700;color:#26343d}
+.blood-bank-directory .directory-filters select{min-width:230px;padding:11px 14px;border:1px solid #d8dfe2;border-radius:8px;background:#fff;color:#26343d}
+.blood-bank-directory .directory-filters .button{padding:11px 20px}
+.centre-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:16px}
+.centre-card{padding:22px;border:1px solid #e4e9eb;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(23,35,45,.06)}
+.centre-card-heading{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}
+.centre-card h2{margin:0 0 7px;color:#17232d;font:700 1.15rem 'Manrope',sans-serif}
+.centre-type,.centre-district{display:inline-block;color:#52606a;font-size:.83rem}
+.centre-type{padding:4px 9px;border-radius:999px;background:#fff1f2;color:#b42336;font-weight:700}
+.centre-district{text-align:right}
+.centre-card dl{display:grid;gap:14px;margin:0}
+.centre-card dl>div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px}
+.centre-card dt{color:#52606a;font-size:.88rem;font-weight:600}
+.centre-card dd{margin:0;color:#26343d;overflow-wrap:anywhere}
+.centre-card dd a{color:#b42336;font-weight:700;text-decoration:none}
+.centre-card dd a:hover{text-decoration:underline}
+.directory-message{padding:20px;border:1px solid #e4e9eb;border-radius:12px;color:#52606a;background:#f8fafb}
+@media(max-width:575.98px){.blood-bank-directory{width:calc(100% - 36px);padding:38px 0 54px}.blood-bank-directory .directory-filters{display:grid}.blood-bank-directory .directory-filters select,.blood-bank-directory .directory-filters .button{width:100%}.centre-card{padding:18px}.centre-card-heading{display:block}.centre-district{margin-top:9px;text-align:left}}
