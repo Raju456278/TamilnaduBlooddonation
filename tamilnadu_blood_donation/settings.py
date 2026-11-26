@@ -16,12 +16,12 @@ from pathlib import Path
 try:
     import dotenv
 except ImportError:  # pragma: no cover
-    dotenv.load_dotenv = None
+    dotenv = None
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-if dotenv.load_dotenv is not None:
+if dotenv is not None:
     dotenv.load_dotenv(BASE_DIR / '.env')
 
 
@@ -87,7 +87,7 @@ WSGI_APPLICATION = 'tamilnadu_blood_donation.wsgi.application'
 # Use SQLite by default for local development to avoid version incompatibilities with
 # the MySQL server installed in this environment. MySQL can still be enabled by
 # setting DB_ENGINE=mysql and providing the corresponding environment variables.
-DB_ENGINE = os.getenv('DB_ENGINE', 'mysql').lower()
+DB_ENGINE = os.getenv('DB_ENGINE', 'sqlite').lower()
 
 if DB_ENGINE == 'mysql':
     DATABASES = {
