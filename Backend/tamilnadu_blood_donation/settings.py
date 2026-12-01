@@ -57,9 +57,8 @@ for vercel_host in (
         ALLOWED_HOSTS.append(vercel_host)
 
 CSRF_TRUSTED_ORIGINS = [
-   CSRF_TRUSTED_ORIGINS = [
-    "https://tamilnadu-blooddonors.vercel.app",
-    "https://tamilnadu-blooddonors-git-main-vr-125b.vercel.app",
+    "https://tamilnadu-blooddonation.vercel.app",
+    "https://tamilnadu-blooddonation-git-main-vr-125b.vercel.app",
 ]
 
 # Application definition
