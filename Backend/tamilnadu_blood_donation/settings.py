@@ -56,6 +56,11 @@ for vercel_host in (
     if vercel_host and vercel_host not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(vercel_host)
 
+CSRF_TRUSTED_ORIGINS = [
+   CSRF_TRUSTED_ORIGINS = [
+    "https://tamilnadu-blooddonors.vercel.app",
+    "https://tamilnadu-blooddonors-git-main-vr-125b.vercel.app",
+]
 
 # Application definition
 
