@@ -1,1 +1,0 @@
-{% extends 'base.html' %}{% block content %}<article class="detail"><p class="eyebrow">Available donor</p><h1>{{ donor.display_name }}</h1><p class="blood">{{ donor.blood_group }}</p><p>{{ donor.age }} years old · {{ donor.district }} district</p><p>Contact: {{ donor.phone }}</p>{% if donor.email %}<p>Email: {{ donor.email }}</p>{% endif %}</article>{% endblock %}
