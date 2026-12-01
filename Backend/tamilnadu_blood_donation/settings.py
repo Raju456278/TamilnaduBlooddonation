@@ -128,8 +128,8 @@ if DB_ENGINE == 'mysql':
 else:
     DATABASES = {
         'default': {
-            'ENGINE': 'django.db.backends.mysql',
-            'NAME': BACKEND_DIR / 'db.mysql',
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BACKEND_DIR / 'db.sqlite3',
         }
     }
 
