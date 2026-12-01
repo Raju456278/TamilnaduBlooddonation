@@ -1,0 +1,930 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .admin-dashboard {
+        width: min(100% - 40px, 1680px);
+        margin: 0 auto;
+        padding: 28px 0 56px;
+        color: #1e2d35;
+    }
+    
+    .dashboard-header {
+        gap: 15px;
+        margin-bottom: 24px;
+    }
+
+    .dashboard-heading-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .dashboard-header-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .dashboard-feedback-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex: 0 0 auto;
+        padding: 10px 14px;
+        border: 1px solid #d6e0e1;
+        border-radius: 5px;
+        background: #fff;
+        color: #263b45;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .dashboard-feedback-link:hover {
+        border-color: #b42332;
+        color: #8f1d29;
+    }
+
+    .dashboard-feedback-link span {
+        display: inline-grid;
+        min-width: 23px;
+        height: 23px;
+        place-items: center;
+        padding: 0 5px;
+        border-radius: 12px;
+        background: #fcebed;
+        color: #a8202e;
+        font-size: 12px;
+    }
+
+    .admin-workspace {
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr);
+        align-items: start;
+        gap: 24px;
+    }
+
+    .admin-sidebar {
+        position: sticky;
+        top: 20px;
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+        padding: 16px;
+        border: 1px solid #174b43;
+        border-radius: 7px;
+        background: #174b43;
+        color: #f4fbf8;
+    }
+
+    .sidebar-group + .sidebar-group {
+        margin-top: 20px;
+    }
+
+    .sidebar-label {
+        margin: 0 0 8px;
+        color: #a9cec3;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+
+    .sidebar-items {
+        display: grid;
+        gap: 3px;
+    }
+
+    .sidebar-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 34px;
+        min-height: 38px;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 5px 3px 9px;
+        border-radius: 4px;
+    }
+
+    .sidebar-item:hover,
+    .sidebar-item:focus-within {
+        background: #245e53;
+    }
+
+    .sidebar-item > a:first-child {
+        min-width: 0;
+        color: #f4fbf8;
+        font-size: 13px;
+        font-weight: 650;
+        text-decoration: none;
+    }
+
+    .sidebar-item > a:first-child:hover {
+        color: #b9edda;
+    }
+
+    .sidebar-count {
+        color: #b9d4cc;
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+    }
+
+    .sidebar-create-link {
+        display: inline-grid;
+        grid-template-columns: 18px minmax(0, 1fr);
+        width: auto;
+        min-height: 34px;
+        align-items: center;
+        justify-items: start;
+        gap: 8px;
+        border-radius: 4px;
+        padding: 0 8px;
+        color: #f4fbf8;
+        font-size: 12px;
+        font-weight: 650;
+        text-decoration: none;
+    }
+
+    .sidebar-create-link:hover,
+    .sidebar-create-link:focus-visible {
+        background: #245e53;
+        color: #b9edda;
+    }
+
+    .sidebar-create-link i {
+        color: #8ed6b9;
+    }
+
+    .user-role-badge {
+        display: inline-block;
+        min-width: 58px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        background: #edf1f2;
+        color: #526168;
+        font-size: 11px;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    .user-role-staff {
+        background: #e1f2e9;
+        color: #176044;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+    
+    .stat-card {
+        background: white;
+        padding: 14px 16px;
+        border: 1px solid #dce5e5;
+        border-radius: 5px;
+        text-align: left;
+    }
+    
+    .stat-card strong {
+        display: block;
+        font-size: 24px;
+        line-height: 1.1;
+        color: #176b57;
+        margin-bottom: 6px;
+    }
+    
+    .stat-card span {
+        display: block;
+        font-size: 12px;
+        color: #65747a;
+    }
+    
+    .section-panel {
+        background: white;
+        margin-bottom: 18px;
+        border: 1px solid #dce5e5;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .admin-main > .section-panel {
+        display: none;
+    }
+
+    .records-overview {
+        overflow: hidden;
+        margin-bottom: 18px;
+        border: 1px solid #dce5e5;
+        border-radius: 6px;
+        background: #fff;
+    }
+
+    .records-overview-heading {
+        padding: 12px 18px;
+        border-bottom: 1px solid #e4eaea;
+    }
+
+    .records-overview h2 {
+        margin: 0;
+        color: #21343b;
+        font-size: 17px;
+    }
+
+    .records-overview-heading p {
+        margin: 4px 0 0;
+        color: #65747a;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .records-overview-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .records-overview-link {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 18px;
+        border-bottom: 1px solid #edf0f0;
+        color: #30434a;
+        font-size: 13px;
+        font-weight: 650;
+        text-decoration: none;
+    }
+
+    .records-overview-name,
+    .records-overview-meta {
+        display: inline-flex;
+        min-width: 0;
+        align-items: center;
+    }
+
+    .records-overview-name {
+        gap: 10px;
+    }
+
+    .records-overview-name i {
+        display: inline-grid;
+        width: 28px;
+        height: 28px;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 4px;
+        background: #edf5f1;
+        color: #176b57;
+        font-size: 14px;
+    }
+
+    .records-overview-meta {
+        gap: 10px;
+    }
+
+    .records-overview-link:hover,
+    .records-overview-link:focus-visible {
+        background: #f0f6f4;
+        color: #13705b;
+    }
+
+    .records-overview-count {
+        flex: 0 0 auto;
+        padding: 3px 8px;
+        border: 1px solid #e2e9e6;
+        border-radius: 4px;
+        background: #f7faf8;
+        color: #40534c;
+        font-size: 12px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .records-overview-arrow {
+        color: #83928d;
+        font-size: 12px;
+    }
+    
+    .section-header {
+        background: #fff;
+        padding: 16px 18px;
+        border-bottom: 1px solid #e4eaea;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .section-header h2 {
+        margin: 0;
+        font-size: 18px;
+        color: #21343b;
+    }
+    
+    .section-header a {
+        color: #146b57;
+        text-decoration: none;
+        font-size: 12px;
+        margin-left: 15px;
+    }
+    
+    .section-header a:hover {
+        text-decoration: underline;
+    }
+    
+    .table-wrapper {
+        overflow-x: auto;
+        padding: 0;
+    }
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+    }
+    
+    thead {
+        background: #f3f7f6;
+        border-bottom: 1px solid #dce5e5;
+    }
+    
+    th {
+        padding: 12px 14px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 13px;
+        color: #333;
+        text-transform: uppercase;
+        letter-spacing: 0;
+    }
+    
+    
+    tbody tr:hover {
+        background-color: #fafafa;
+    }
+    
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+    
+    .status-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    
+    .status-open {
+        background: #fff3cd;
+        color: #856404;
+    }
+    
+    .status-fulfilled {
+        background: #d4edda;
+        color: #155724;
+    }
+    
+    .status-closed {
+        background: #f8d7da;
+        color: #721c24;
+    }
+    
+    .status-pending {
+        background: #cfe2ff;
+        color: #084298;
+    }
+    
+    .status-approved {
+        background: #d4edda;
+        color: #155724;
+    }
+    
+    .status-rejected {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+    .status-segment {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        margin: 0 20px 14px;
+        border: 1px solid #e0e0e0;
+        border-radius: 7px;
+        background: #fafafa;
+    }
+
+    .status-segment button {
+        border: 0;
+        border-radius: 4px;
+        padding: 7px 12px;
+        background: transparent;
+        color: #65717a;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        font-family: inherit;
+    }
+
+    .status-segment button:hover,
+    .status-segment button.is-active {
+        background: #17232d;
+        color: #fff;
+    }
+    
+    .action-link {
+        color: #146b57;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    .action-link:hover {
+        text-decoration: underline;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 30px;
+        color: #999;
+    }
+    
+    .section-actions {
+        padding: 13px 18px;
+        background: #f8faf9;
+        border-top: 1px solid #e0e8e7;
+        text-align: right;
+    }
+    
+    .section-actions a {
+        margin-left: 15px;
+    }
+
+    @media (max-width: 1180px) {
+        .admin-workspace {
+            grid-template-columns: 218px minmax(0, 1fr);
+            gap: 18px;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 820px) {
+        .admin-dashboard {
+            width: min(100% - 28px, 680px);
+            padding: 20px 0 36px;
+        }
+
+        .admin-workspace {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .admin-sidebar {
+            position: static;
+            max-height: none;
+        }
+
+        .sidebar-items {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .dashboard-heading-row {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .dashboard-feedback-link {
+            align-self: flex-start;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .records-overview-list {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .stat-card {
+            padding: 13px 12px;
+        }
+
+        .dashboard-header-actions {
+            gap: 8px;
+        }
+    }
+
+    @media (max-height: 680px) and (min-width: 821px) {
+        .admin-sidebar {
+            position: static;
+            max-height: none;
+            overflow: visible;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .sidebar-items {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .section-header {
+            align-items: flex-start;
+            gap: 12px;
+            flex-direction: column;
+        }
+
+        .section-header > div {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+        }
+
+        .section-header a {
+            margin-left: 0;
+        }
+    }
+</style>
+
+<div class="admin-dashboard">
+    <div class="dashboard-header">
+        <div class="dashboard-heading-row">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Manage all forms, fields and database records</p>
+            </div>
+            <div class="dashboard-header-actions">
+                <a class="dashboard-feedback-link" href="{% url 'dashboard:home' %}">View Website</a>
+                <a class="dashboard-feedback-link" href="{% url 'dashboard:customer_reviews' %}">
+                    Customer reviews <span>{{ customer_feedback_count }}</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-workspace">
+        <aside class="admin-sidebar" aria-label="Admin workspace navigation">
+            <div class="sidebar-group">
+                <h2 class="sidebar-label">Current records</h2>
+                <nav class="sidebar-items" aria-label="Current records">
+                    <div class="sidebar-item">
+                        <a href="#dashboard-overview">Dashboard overview</a>
+                        <span class="sidebar-count"></span>
+                    </div>
+                    {% for table in admin_table_links %}
+                        <div class="sidebar-item">
+                            <a href="{% url 'dashboard:admin_table' table.slug %}">{{ table.title }}</a>
+                            <span class="sidebar-count">{{ table.count }}</span>
+                        </div>
+                    {% endfor %}
+                </nav>
+            </div>
+            <div class="sidebar-group">
+                <h2 class="sidebar-label">Create new</h2>
+                <div class="sidebar-items">
+                    <a class="sidebar-create-link" href="/admin/auth/user/add/"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>User</span></a>
+                    <a class="sidebar-create-link" href="/admin/blood_requests/bloodrequest/add/"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>Blood request</span></a>
+                    <a class="sidebar-create-link" href="/admin/donors/donor/add/"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>Donor</span></a>
+                    <a class="sidebar-create-link" href="/admin/donors/donation/add/"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>Donation</span></a>
+                    <a class="sidebar-create-link" href="{% url 'dashboard:add_blood_bank' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>Register blood bank</span></a>
+                    <a class="sidebar-create-link" href="{% url 'dashboard:add_hospital_centre' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>Register hospital</span></a>
+                </div>
+            </div>
+            <div class="sidebar-group">
+                <h2 class="sidebar-label">Staff management</h2>
+                <div class="sidebar-items">
+                    <a class="sidebar-create-link" href="/admin/auth/user/?is_staff__exact=1"><i class="bi bi-people" aria-hidden="true"></i><span>Staff accounts</span></a>
+                    <a class="sidebar-create-link" href="/admin/auth/user/add/"><i class="bi bi-person-plus" aria-hidden="true"></i><span>Add account</span></a>
+                </div>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+    <!-- Statistics -->
+    <div class="stats-grid" id="dashboard-overview">
+        <div class="stat-card">
+            <strong data-stat="total_users">{{ total_users }}</strong>
+            <span>Total Users</span>
+        </div>
+        <div class="stat-card">
+            <strong data-stat="staff_count">{{ staff_count }}</strong>
+            <span>Staff Members</span>
+        </div>
+        <div class="stat-card">
+            <strong data-stat="total_donors">{{ total_donors }}</strong>
+            <span>Total Donors</span>
+        </div>
+        <div class="stat-card">
+            <strong data-stat="active_donors">{{ active_donors }}</strong>
+            <span>Active Donors</span>
+        </div>
+        <div class="stat-card">
+            <strong data-stat="registered_hospitals">{{ registered_hospitals }}</strong>
+            <span>Registered Hospitals</span>
+        </div>
+        <div class="stat-card">
+            <strong data-stat="pending_requests">{{ pending_requests }}</strong>
+            <span>Pending Requests</span>
+        </div>
+        <div class="stat-card">
+            <strong data-stat="successful_donations">{{ successful_donations }}</strong>
+            <span>Successful Donations</span>
+        </div>
+        <div class="stat-card">
+            <strong data-stat="emergency_requests">{{ emergency_requests }}</strong>
+            <span>Emergency Requests</span>
+        </div>
+    </div>
+
+    <section class="records-overview" aria-labelledby="records-overview-title">
+        <div class="records-overview-heading">
+            <h2 id="records-overview-title">Tamil Nadu Blood Donors</h2>
+            <p>Manage users, donors, requests, and hospitals.</p>
+        </div>
+        <nav class="records-overview-list" aria-label="Browse records">
+            {% for table in admin_table_links %}
+                <a class="records-overview-link" href="{% url 'dashboard:admin_table' table.slug %}">
+                    <span class="records-overview-name"><i class="bi {{ table.icon }}" aria-hidden="true"></i><span>{{ table.title }}</span></span>
+                    <span class="records-overview-meta"><span class="records-overview-count">{{ table.count }}</span><i class="bi bi-chevron-right records-overview-arrow" aria-hidden="true"></i></span>
+                </a>
+            {% endfor %}
+        </nav>
+    </section>
+    
+    <!-- Users Table -->
+    <div class="section-panel" id="section-users">
+        <div class="section-header">
+            <h2>Users</h2>
+            <div>
+                <a href="/admin/auth/user/add/">Create User</a>
+                <a href="/admin/auth/user/?is_staff__exact=1">Manage Staff</a>
+                <a href="/admin/auth/user/">Manage All</a>
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Access</th>
+                        <th>Active</th>
+                        <th>Joined</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.first_name }}</td>
+                        <td>{{ user.last_name }}</td>
+                        <td><span class="user-role-badge{% if user.is_staff %} user-role-staff{% endif %}">{% if user.is_staff %}Staff{% else %}User{% endif %}</span></td>
+                        <td>{{ user.is_active|yesno:"Yes,No" }}</td>
+                        <td>{{ user.date_joined|date:"M d, Y" }}</td>
+                        <td><a class="action-link" href="/admin/auth/user/{{ user.pk }}/change/">Edit</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="8" class="empty-state">No users found</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Blood Requests Table -->
+    <div class="section-panel" id="section-blood-requests">
+        <div class="section-header">
+            <h2>Blood Requests</h2>
+            <div>
+                <a href="/admin/blood_requests/bloodrequest/add/">Create Request</a>
+                <a href="/admin/blood_requests/bloodrequest/">Manage All</a>
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Blood Group</th>
+                        <th>Hospital</th>
+                        <th>District</th>
+                        <th>Taluka</th>
+                        <th>Units</th>
+                        <th>Needed By</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for req in blood_requests %}
+                    <tr>
+                        <td>{{ req.patient_name }}</td>
+                        <td><strong>{{ req.blood_group }}</strong></td>
+                        <td>{{ req.hospital }}</td>
+                        <td>{{ req.district }}</td>
+                        <td>{{ req.taluka }}</td>
+                        <td>{{ req.units }}</td>
+                        <td>{{ req.needed_by }}</td>
+                        <td><span class="status-badge status-{{ req.status }}">{{ req.get_status_display }}</span></td>
+                        <td><span class="status-badge status-{{ req.priority }}">{{ req.get_priority_display }}</span></td>
+                        <td><a class="action-link" href="/admin/blood_requests/bloodrequest/{{ req.pk }}/change/">Edit</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="10" class="empty-state">No blood requests found</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Donors Table -->
+    <div class="section-panel" id="section-donors">
+        <div class="section-header">
+            <h2>Donors</h2>
+            <div>
+                <a href="/admin/donors/donor/add/">Create Donor</a>
+                <a href="/admin/donors/donor/">Manage All</a>
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Blood Group</th>
+                        <th>Age</th>
+                        <th>District</th>
+                        <th>Phone</th>
+                        <th>Available</th>
+                        <th>Last Donation</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for donor in donors %}
+                    <tr>
+                        <td>{{ donor.display_name }}</td>
+                        <td><strong>{{ donor.blood_group }}</strong></td>
+                        <td>{{ donor.age }}</td>
+                        <td>{{ donor.district }}</td>
+                        <td>{{ donor.phone_number }}</td>
+                        <td>{{ donor.available|yesno:"Yes,No" }}</td>
+                        <td>{{ donor.last_donation|date:"M d, Y"|default:"N/A" }}</td>
+                        <td><a class="action-link" href="/admin/donors/donor/{{ donor.pk }}/change/">Edit</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="8" class="empty-state">No donors found</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Donations Table -->
+    <div class="section-panel" id="section-donations">
+        <div class="section-header">
+            <h2>Donations</h2>
+            <div>
+                <a href="/admin/donors/donation/add/">Create Donation</a>
+                <a href="/admin/donors/donation/">Manage All</a>
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Donation ID</th>
+                        <th>Donor ID</th>
+                        <th>Donation Date</th>
+                        <th>Blood Group</th>
+                        <th>Donation Center</th>
+                        <th>Record Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for donation in donations %}
+                    <tr>
+                        <td>{{ donation.id }}</td>
+                        <td>{{ donation.donor_id }}</td>
+                        <td>{{ donation.donation_date|date:"M d, Y" }}</td>
+                        <td><strong>{{ donation.blood_group }}</strong></td>
+                        <td>{{ donation.donation_center }}</td>
+                        <td><span class="status-badge status-{{ donation.record_status }}">{{ donation.get_record_status_display }}</span></td>
+                        <td><a class="action-link" href="/admin/donors/donation/{{ donation.pk }}/change/">Edit</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="7" class="empty-state">No donations found</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Hospitals Table -->
+    <div class="section-panel" id="section-hospitals">
+        <div class="section-header">
+            <h2>Hospitals</h2>
+            <div>
+                <a href="{% url 'dashboard:add_hospital_centre' %}">Create Hospital</a>
+                <a href="/admin/hospitals/hospital/">Manage All</a>
+            </div>
+        </div>
+        <div class="status-segment" data-status-filter="hospitals" aria-label="Filter hospitals by status">
+            <button type="button" class="is-active" data-status="all">All</button>
+            <button type="button" data-status="pending">Pending</button>
+            <button type="button" data-status="approved">Approved</button>
+            <button type="button" data-status="rejected">Rejected</button>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hospital ID</th>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>District</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for hospital in hospitals %}
+                    <tr data-status-row="{{ hospital.verification_status }}">
+                        <td>{{ hospital.hospital_id }}</td>
+                        <td>{{ hospital.name }}</td>
+                        <td>{{ hospital.address }}</td>
+                        <td>{{ hospital.district }}</td>
+                        <td>{{ hospital.phone }}</td>
+                        <td>{{ hospital.email }}</td>
+                        <td><span class="status-badge status-{{ hospital.verification_status }}">{{ hospital.get_verification_status_display }}</span></td>
+                        <td><a class="action-link" href="/admin/hospitals/hospital/{{ hospital.pk }}/change/">Edit</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="8" class="empty-state">No hospitals found</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Hospital Notifications Table -->
+    <div class="section-panel" id="section-notifications">
+        <div class="section-header">
+            <h2>Hospital Notifications</h2>
+            <div>
+                <a href="/admin/hospitals/hospitalnotification/">Manage All</a>
+            </div>
+        </div>
+        <div class="status-segment" data-status-filter="notifications" aria-label="Filter hospital notifications by status">
+            <button type="button" class="is-active" data-status="all">All</button>
+            <button type="button" data-status="pending">Pending</button>
+            <button type="button" data-status="approved">Approved</button>
+            <button type="button" data-status="rejected">Rejected</button>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hospital</th>
+                        <th>Status</th>
+                        <th>Message</th>
+                        <th>Created At</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for notif in hospital_notifications %}
+                    <tr data-status-row="{{ notif.status }}">
+                        <td>{{ notif.hospital.name }}</td>
+                        <td><span class="status-badge status-{{ notif.status }}">{{ notif.get_status_display }}</span></td>
+                        <td>{{ notif.canonical_message|truncatewords:10 }}</td>
+                        <td>{{ notif.created_at|date:"M d, Y H:i" }}</td>
+                        <td><a class="action-link" href="/admin/hospitals/hospitalnotification/{{ notif.pk }}/change/">Edit</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="empty-state">No notifications found</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+        </div>
+    </div>
+</div>
+{% endblock %}

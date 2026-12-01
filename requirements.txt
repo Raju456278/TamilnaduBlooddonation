@@ -1,0 +1,4 @@
+Django==5.1.15
+Pillow>=12.3,<13
+PyMySQL>=1.2,<2
+python-dotenv>=1.2,<2

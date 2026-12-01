@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% block title %}About | Tamil Nadu Blood Donation{% endblock %}
+{% block content %}
+<section class="simple-hero about-main-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7 simple-hero-copy">
+                <p class="eyebrow">About our mission</p>
+                <h1>Helping lives connect through <em>timely care.</em></h1>
+                <p>Tamil Nadu Blood Donation is built to bring donors, patients, hospitals, blood banks, and communities together in one trusted network so that support can arrive faster when every minute matters.</p>
+            </div>
+            <div class="col-lg-5">
+                <div class="about-visual" aria-label="About our medical network">
+                    <div class="about-photo-panel">
+                        <div class="about-photo-badge"><span>Trusted</span> network</div>
+                        <div class="about-photo-caption">Care that reaches people faster</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="quick-actions py-5">
+    <div class="container">
+        <div class="action-buttons">
+            <a class="btn btn-danger rounded-pill px-4" href="{% url 'donors:register' %}">Become a donor</a>
+            <a class="btn btn-outline-danger rounded-pill px-4" href="{% url 'blood_requests:create' %}">Request blood</a>
+            <a class="btn btn-outline-dark rounded-pill px-4" href="{% url 'donors:list' %}">Find a donor</a>
+        </div>
+    </div>
+</section>
+
+<section class="blood-compatibility">
+    <div class="container">
+        <div class="blood-compatibility-heading">
+            <div>
+                <p class="eyebrow">Blood type guide</p>
+                <h2>Who can donate to whom?</h2>
+            </div>
+            <p>Explore red blood cell compatibility for all eight blood types. Each card shows which blood types may receive a donation and which types may donate to them.</p>
+        </div>
+        <div class="blood-type-guide-grid">
+            {% for guide in blood_type_guides %}
+            <article class="blood-type-guide">
+                <h3><span>{{ guide.blood_group }}</span> blood type</h3>
+                <dl>
+                    <div>
+                        <dt><i class="bi bi-arrow-up-right-circle" aria-hidden="true"></i> Can donate red cells to</dt>
+                        <dd>{{ guide.donates_to|join:", " }}</dd>
+                    </div>
+                    <div>
+                        <dt><i class="bi bi-arrow-down-left-circle" aria-hidden="true"></i> Can receive red cells from</dt>
+                        <dd>{{ guide.receives_from|join:", " }}</dd>
+                    </div>
+                </dl>
+            </article>
+            {% endfor %}
+        </div>
+        <p class="blood-compatibility-note"><i class="bi bi-info-circle-fill" aria-hidden="true"></i> This is a general red blood cell guide. Blood type alone does not determine whether a transfusion or donation is suitable. Healthcare professionals must confirm compatibility with required testing.</p>
+    </div>
+</section>
+
+<section class="about-story-panel">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <p class="eyebrow">How we work</p>
+                <h2>We turn urgent needs into local action.</h2>
+                <p>Every request, donor profile, and hospital update becomes part of a connected support network built to move quickly and responsibly.</p>
+                <ul class="about-point-list">
+                    <li>Local information that supports faster decisions</li>
+                    <li>Trusted healthcare coordination in real time</li>
+                    <li>Community-led support that feels personal and dependable</li>
+                </ul>
+            </div>
+            <div class="col-lg-6">
+                <div class="story-visual-panel">
+                    <img class="story-panel-image" src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="A clinician drawing blood from a donor" loading="lazy" />
+                    <div class="story-panel-badge"><span>Live</span> support</div>
+                    <div class="story-network-summary">
+                        <p class="eyebrow">Across Tamil Nadu</p>
+                        <h3>One connected care network.</h3>
+                        <p>Donors and hospitals working together when time matters.</p>
+                    </div>
+                    <div class="story-network-stats" aria-label="Network totals">
+                        <div><strong>{{ stats.total_donors }}</strong><span>Donors</span></div>
+                        <div><strong>{{ stats.registered_hospitals }}</strong><span>Hospitals</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="donation-intro">
+    <div class="container">
+        <div class="donation-intro-copy">
+            <p class="eyebrow">Our purpose</p>
+            <h1>One network, many helping hands.</h1>
+        </div>
+        <div class="donation-intro-copy">
+            <p>Access to blood can be urgent, and the right donor is not always nearby. This platform makes it easier to discover available support, raise requests quickly, and coordinate with healthcare partners across Tamil Nadu.</p>
+            <p>It is designed to make giving, receiving, and responding feel simple, respectful, and dependable when time is critical.</p>
+        </div>
+    </div>
+</section>
+
+<section class="donation-objectives">
+    <div class="container">
+        <div class="section-intro mb-4">
+            <div>
+                <p class="eyebrow">What we do</p>
+                <h2>Built for real emergency support</h2>
+            </div>
+        </div>
+        <div class="objective-grid">
+            <div class="objective-item">
+                <span class="objective-number">01</span>
+                <h3>Connect donors</h3>
+                <p>Register donors and help families find compatible blood support quickly through a simple, searchable network.</p>
+            </div>
+            <div class="objective-item">
+                <span class="objective-number">02</span>
+                <h3>Support hospitals</h3>
+                <p>Give healthcare teams a faster way to find blood availability and act on urgent requests in time.</p>
+            </div>
+            <div class="objective-item">
+                <span class="objective-number">03</span>
+                <h3>Strengthen communities</h3>
+                <p>Bring local community action together so people can respond quickly and save lives across districts.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="impact-story-panel">
+    <div class="container impact-layout">
+        <div class="impact-copy">
+            <p class="eyebrow">Impact</p>
+            <h2>Every donation becomes a moment of relief, recovery, and hope.</h2>
+            <p>Behind every successful donation is a family breathing easier, a patient getting another chance, and a community showing up with compassion.</p>
+            <ul class="impact-point-list">
+                <li>Care reaches patients faster when donors respond in time</li>
+                <li>Families feel supported through a calmer, clearer process</li>
+                <li>Communities grow stronger by turning generosity into action</li>
+            </ul>
+        </div>
+        <div class="impact-visual-wrap">
+            <div class="impact-visual-panel" aria-label="Donation success and patient happiness">
+                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="A young patient resting in a hospital bed with a teddy bear" loading="lazy" />
+                <div class="impact-panel-badge"><span>Saved</span> lives</div>
+                <div class="impact-panel-caption">Every donation brings hope home</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-strip mt-4">
+    <div class="container">
+        <div class="row g-0">
+            <div class="col-6 col-lg-3">
+                <div class="stat-item"><strong data-stat="total_donors">{{ stats.total_donors }}</strong><span>Donors</span></div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-item"><strong data-stat="registered_hospitals">{{ stats.registered_hospitals }}</strong><span>Hospitals</span></div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-item"><strong data-stat="pending_requests">{{ stats.pending_requests }}</strong><span>Open requests</span></div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-item"><strong data-stat="successful_donations">{{ stats.successful_donations }}</strong><span>Successful donations</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

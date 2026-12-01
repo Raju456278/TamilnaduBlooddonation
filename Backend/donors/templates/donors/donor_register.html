@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="intake-page donor-intake-page">
+    <header class="intake-heading">
+        <span class="intake-heading-icon" aria-hidden="true"><i class="bi bi-droplet-half"></i></span>
+        <div>
+            <p class="intake-eyebrow">Join the donor community</p>
+            <h1>Become a blood donor</h1>
+            <p>Share a few details so people nearby can find your support when it matters.</p>
+        </div>
+    </header>
+    <div class="intake-card">
+        <form method="post" class="intake-form donor-intake-form">
+            {% csrf_token %}
+            <section class="intake-section" aria-labelledby="donor-details-heading">
+                <div class="intake-section-heading">
+                    <span class="intake-step">01</span>
+                    <div>
+                        <h2 id="donor-details-heading">Your details</h2>
+                        <p>Tell us how to identify and contact you.</p>
+                    </div>
+                </div>
+                <div class="intake-fields">
+                    {% for field in form %}
+                    {% if field.name != 'blood_group' and field.name != 'district' and field.name != 'age' and field.name != 'available' and field.name != 'last_donation' %}
+                    <div class="intake-field{% if field.name == 'donor_name' or field.name == 'email' or field.name == 'phone' %} intake-field-wide{% endif %}">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.help_text %}<small class="intake-help">{{ field.help_text }}</small>{% endif %}
+                        {% for error in field.errors %}<small class="intake-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </section>
+            <section class="intake-section" aria-labelledby="donor-availability-heading">
+                <div class="intake-section-heading">
+                    <span class="intake-step">02</span>
+                    <div>
+                        <h2 id="donor-availability-heading">Donation preferences</h2>
+                        <p>Help us match you with the right local request.</p>
+                    </div>
+                </div>
+                <div class="intake-fields">
+                    {% for field in form %}
+                    {% if field.name == 'blood_group' or field.name == 'district' or field.name == 'age' or field.name == 'available' or field.name == 'last_donation' %}
+                    <div class="intake-field{% if field.name == 'available' %} intake-field-checkbox{% endif %}">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.help_text %}<small class="intake-help">{{ field.help_text }}</small>{% endif %}
+                        {% for error in field.errors %}<small class="intake-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </section>
+            <section class="phone-verification" aria-labelledby="phone-verification-heading">
+                <div class="verification-copy">
+                    <span class="verification-icon" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
+                    <div>
+                        <h2 id="phone-verification-heading">Verify your phone</h2>
+                        <p>Confirm your number so you can be reached about donation requests.</p>
+                    </div>
+                </div>
+                <button class="button verification-button" type="button" id="send-phone-otp">Send verification code</button>
+                <div id="otp-controls" class="otp-controls" hidden>
+                    <label for="donor-phone-otp">4-digit verification code</label>
+                    <input id="donor-phone-otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{4}" maxlength="4">
+                    <button class="button verification-button" type="button" id="verify-phone-otp">Verify phone number</button>
+                </div>
+                <p id="phone-verification-status" class="verification-status" aria-live="polite"></p>
+            </section>
+            <div class="intake-submit-row">
+                <p><i class="bi bi-lock-fill" aria-hidden="true"></i> Your details are used to connect you with blood donation requests.</p>
+                <button class="button intake-submit" type="submit">Register as a donor <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            </div>
+        </form>
+    </div>
+</section>
+<script>
+    (() => {
+        const phoneInput = document.getElementById('id_phone');
+        const sendButton = document.getElementById('send-phone-otp');
+        const verifyButton = document.getElementById('verify-phone-otp');
+        const otpControls = document.getElementById('otp-controls');
+        const otpInput = document.getElementById('donor-phone-otp');
+        const status = document.getElementById('phone-verification-status');
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        let verifiedPhone = '';
+
+        function normalizePhone(value) {
+            let phone = value.replace(/[\s().-]/g, '');
+            if (/^\d{10}$/.test(phone)) phone = `+91${phone}`;
+            else if (/^0\d{10}$/.test(phone)) phone = `+91${phone.slice(1)}`;
+            else if (/^91\d{10}$/.test(phone)) phone = `+${phone}`;
+            return phone;
+        }
+
+        async function post(url, values) {
+            const body = new URLSearchParams(values);
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {'X-CSRFToken': csrfToken, 'Content-Type': 'application/x-www-form-urlencoded'},
+                body,
+            });
+            return response.json();
+        }
+
+        phoneInput.addEventListener('input', () => {
+            if (verifiedPhone && normalizePhone(phoneInput.value) !== verifiedPhone) {
+                verifiedPhone = '';
+                otpControls.hidden = true;
+                sendButton.textContent = 'Send phone verification code';
+                status.textContent = 'Phone number changed. Verify the new number before registering.';
+            }
+        });
+
+        sendButton.addEventListener('click', async () => {
+            sendButton.disabled = true;
+            status.textContent = 'Sending code...';
+            try {
+                const result = await post('{% url "donors:send_phone_otp" %}', {phone: phoneInput.value});
+                status.textContent = result.message;
+                if (result.success) {
+                    verifiedPhone = '';
+                    otpControls.hidden = false;
+                    sendButton.textContent = 'Resend code';
+                    otpInput.value = '';
+                    otpInput.focus();
+                }
+            } catch {
+                status.textContent = 'Unable to send the code. Please try again.';
+            } finally {
+                sendButton.disabled = false;
+            }
+        });
+
+        verifyButton.addEventListener('click', async () => {
+            verifyButton.disabled = true;
+            try {
+                const result = await post('{% url "donors:verify_phone_otp" %}', {
+                    phone: phoneInput.value,
+                    otp: otpInput.value,
+                });
+                status.textContent = result.message;
+                if (result.success) {
+                    verifiedPhone = normalizePhone(phoneInput.value);
+                    otpControls.hidden = true;
+                }
+            } catch {
+                status.textContent = 'Unable to verify the code. Please try again.';
+            } finally {
+                verifyButton.disabled = false;
+            }
+        });
+    })();
+</script>
+{% endblock %}
