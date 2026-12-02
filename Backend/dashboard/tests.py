@@ -13,6 +13,19 @@ from hospitals.models import BloodBank, Hospital
 
 
 class DashboardSummaryTests(TestCase):
+    def test_home_and_about_use_real_donation_and_patient_photos(self):
+        home_response = self.client.get('/')
+        about_response = self.client.get('/about/')
+
+        self.assertEqual(home_response.status_code, 200)
+        self.assertEqual(about_response.status_code, 200)
+        self.assertContains(home_response, 'class="photo-hero-image"')
+        self.assertContains(home_response, 'alt="Two men donating blood at a medical facility"')
+        self.assertContains(about_response, 'class="about-photo-image"')
+        self.assertContains(about_response, 'class="story-panel-image"')
+        self.assertContains(about_response, 'class="impact-panel-image"')
+        self.assertContains(about_response, 'alt="A person comforting a patient in a hospital"')
+
     def test_home_does_not_link_to_obsolete_blood_bank_route(self):
         response = self.client.get('/')
 

@@ -37,7 +37,7 @@ SECRET_KEY = os.getenv(
 )
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv('DJANGO_DEBUG', 'false' \
+DEBUG = os.getenv('DJANGO_DEBUG', 'true' \
 '').lower() in ('1', 'true', 'yes', 'on')
 
 ALLOWED_HOSTS = [

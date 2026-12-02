@@ -3,7 +3,19 @@
     <div class="container">
         <div class="site-header-row">
             <a class="navbar-brand site-brand" href="{% url 'dashboard:home' %}" aria-label="Tamil Nadu Blood Donation home">
-                <img class="brand-logo" src="{% static 'images/logo.svg' %}" alt="">
+                <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Tamil Nadu blood donation logo">
+                    <defs>
+                        <linearGradient id="brandRed" x1="12" y1="8" x2="84" y2="88" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#d9364b"/>
+                            <stop offset="1" stop-color="#a8172d"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="5" y="5" width="86" height="86" rx="25" fill="url(#brandRed)"/>
+                    <path d="M48 20C42 30 30 40 30 54a18 18 0 0 0 36 0c0-14-12-24-18-34Z" fill="#fff"/>
+                    <path d="M26 54h10l5-8 6 14 6-11 4 5h13" fill="none" stroke="#b42332" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="72" cy="22" r="8" fill="#fff"/>
+                    <path d="M72 18v8M68 22h8" stroke="#b42332" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
                 <span class="brand-text">
                     <span class="brand-kicker">TN BLOOD NETWORK</span>
                     <span class="brand-title">TamilNadu Blood Donors</span>
