@@ -1,0 +1,2 @@
+[tool.vercel]
+entrypoint = "tamilnadu_blood_donation.wsgi:application"

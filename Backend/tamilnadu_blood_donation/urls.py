@@ -23,6 +23,7 @@ from dashboard import views as dashboard_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/v1/', include('api.urls')),
     path('', include('dashboard.urls')),
     path('home/', dashboard_views.home, name='home'),
     path('accounts/', include('accounts.urls')),

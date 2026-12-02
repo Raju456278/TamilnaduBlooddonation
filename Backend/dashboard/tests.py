@@ -13,6 +13,11 @@ from hospitals.models import BloodBank, Hospital
 
 
 class DashboardSummaryTests(TestCase):
+    def test_root_wsgi_entrypoint_loads_django_application(self):
+        import wsgi
+
+        self.assertTrue(callable(wsgi.application))
+
     def test_home_and_about_use_real_donation_and_patient_photos(self):
         home_response = self.client.get('/')
         about_response = self.client.get('/about/')
