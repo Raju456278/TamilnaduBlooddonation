@@ -1,0 +1,1 @@
+from tamilnadu_blood_donation.wsgi import application
