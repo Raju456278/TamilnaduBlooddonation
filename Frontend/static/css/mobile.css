@@ -1,4 +1,5 @@
 @media(max-width:575.98px){
+  .container > .row.g-5{--bs-gutter-x:2.25rem}
   .container{padding-left:18px;padding-right:18px}
   .site-header-row{min-height:42px; align-items:center}
   .site-brand{max-width:calc(100% - 72px);font-size:1rem;line-height:1.15; gap:0}

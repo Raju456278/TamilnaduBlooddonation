@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Find blood donors and blood banks across Tamil Nadu.">
+    <title>Tamil Nadu Blood Donation</title>
+    <link rel="stylesheet" href="static/css/site.css">
+    <script src="static/js/config.js"></script>
+    <script type="module" src="static/js/home.js"></script>
+    <script type="module" src="static/js/site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Tamil Nadu Blood Donation home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Tamil Nadu <strong>Blood Donation</strong></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="donors.html">Find donors</a>
+        <a href="requests.html">Blood requests</a>
+        <a href="blood-banks.html">Blood banks</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">A stronger community starts with you</p>
+          <h1>Give blood.<br><span>Give more tomorrows.</span></h1>
+          <p class="hero-description">Connect with available donors, find open requests, and discover approved blood banks across Tamil Nadu.</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="donors.html">Find a donor</a>
+            <a class="button button-outline" href="requests.html">View urgent requests</a>
+          </div>
+          <p class="hero-note">A few minutes to register. A lifetime of hope for someone.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="drop-card"><span class="drop-symbol">+</span><span>One donation<br>can save lives</span></div>
+          <span class="float-dot dot-one"></span>
+          <span class="float-dot dot-two"></span>
+          <span class="float-dot dot-three"></span>
+        </div>
+      </section>
+
+      <section class="stats-section content-width" aria-labelledby="impact-title">
+        <div class="section-heading">
+          <p class="eyebrow">The difference we make</p>
+          <h2 id="impact-title">Together, we can save lives</h2>
+        </div>
+        <p class="status-message" id="stats-status" role="status" aria-live="polite">Loading community impact...</p>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-value" data-stat="total_donors">--</span>
+            <span class="stat-label">Registered donors</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-value" data-stat="pending_requests">--</span>
+            <span class="stat-label">Open requests</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-value" data-stat="registered_hospitals">--</span>
+            <span class="stat-label">Partner hospitals</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-value" data-stat="registered_blood_banks">--</span>
+            <span class="stat-label">Blood bank centres</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-value" data-stat="successful_donations">--</span>
+            <span class="stat-label">Successful donations</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="steps-section">
+        <div class="content-width">
+          <div class="section-heading">
+            <p class="eyebrow">How it works</p>
+            <h2>Help starts with one connection</h2>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card"><span class="step-number">01</span><h3>Find a match</h3><p>Search available donors or browse current blood requests by district and blood group.</p></article>
+            <article class="step-card"><span class="step-number">02</span><h3>Reach out</h3><p>Use the contact details on an open request to coordinate directly with the requester.</p></article>
+            <article class="step-card"><span class="step-number">03</span><h3>Make an impact</h3><p>Connect with an approved blood bank and help someone get the care they need.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-cta content-width">
+        <div><p class="eyebrow">Be there when it matters</p><h2>Every donor can be someone’s hero.</h2></div>
+        <a class="button button-primary" href="donors.html">Explore the donor directory</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true">+</span><span>Tamil Nadu <strong>Blood Donation</strong></span></a>
+      <p>Connecting people who need blood with a community ready to help.</p>
+      <span>&copy; <span data-current-year></span> Tamil Nadu Blood Donation</span>
+    </footer>
+  </body>
+</html>
