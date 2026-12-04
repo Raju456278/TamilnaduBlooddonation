@@ -13,6 +13,8 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 import os
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+
 try:
     import dotenv
 except ImportError:  # pragma: no cover
@@ -26,19 +28,24 @@ BASE_DIR = BACKEND_DIR.parent
 if dotenv is not None:
     dotenv.load_dotenv(BASE_DIR / '.env')
 
+IS_VERCEL = os.getenv('VERCEL') == '1'
+DEBUG = os.getenv('DJANGO_DEBUG', 'false' if IS_VERCEL else 'true').lower() in ('1', 'true', 'yes', 'on')
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    if IS_VERCEL:
+        raise ImproperlyConfigured('Set DJANGO_SECRET_KEY in the Vercel project environment.')
+    SECRET_KEY = 'django-insecure-local-only-not-for-production'
+if IS_VERCEL and (
+    len(SECRET_KEY) < 50
+    or len(set(SECRET_KEY)) < 5
+    or SECRET_KEY.startswith('django-insecure-')
+):
+    raise ImproperlyConfigured('DJANGO_SECRET_KEY must be a strong random value of at least 50 characters on Vercel.')
+if IS_VERCEL and DEBUG:
+    raise ImproperlyConfigured('Set DJANGO_DEBUG=false on Vercel.')
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv(
-    'DJANGO_SECRET_KEY',
-    'django-insecure-local-only-not-for-production',
-)
-
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv('DJANGO_DEBUG', 'true' \
-'').lower() in ('1', 'true', 'yes', 'on')
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -60,6 +67,11 @@ CSRF_TRUSTED_ORIGINS = [
     "https://tamilnadu-blooddonation.vercel.app",
     "https://tamilnadu-blooddonation-git-main-vr-125b.vercel.app",
 ]
+CSRF_TRUSTED_ORIGINS.extend(
+    origin.strip().rstrip('/')
+    for origin in os.getenv('CSRF_TRUSTED_ORIGINS', '').split(',')
+    if origin.strip()
+)
 
 # Application definition
 
@@ -118,6 +130,13 @@ CORS_ALLOWED_ORIGINS = [
     ).split(',')
     if origin.strip()
 ]
+frontend_origin = os.getenv('FRONTEND_URL', '').strip().rstrip('/')
+if IS_VERCEL and not frontend_origin:
+    raise ImproperlyConfigured('Set FRONTEND_URL to the deployed standalone frontend origin.')
+if frontend_origin and frontend_origin not in CORS_ALLOWED_ORIGINS:
+    CORS_ALLOWED_ORIGINS.append(frontend_origin)
+if frontend_origin and frontend_origin not in CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS.append(frontend_origin)
 CORS_URLS_REGEX = r'^/api/.*$'
 
 
@@ -126,6 +145,8 @@ CORS_URLS_REGEX = r'^/api/.*$'
 # the MySQL server installed in this environment. MySQL can still be enabled by
 # setting DB_ENGINE=mysql and providing the corresponding environment variables.
 DB_ENGINE = os.getenv('DB_ENGINE', 'sqlite').lower()
+if IS_VERCEL and DB_ENGINE != 'mysql':
+    raise ImproperlyConfigured('Set DB_ENGINE=mysql and configure a persistent database for Vercel.')
 
 if DB_ENGINE == 'mysql':
     DATABASES = {
@@ -133,7 +154,7 @@ if DB_ENGINE == 'mysql':
             'ENGINE': 'django.db.backends.mysql',
             'NAME': os.getenv('DB_NAME', 'tamilnadu_blood_donation'),
             'USER': os.getenv('DB_USER', 'root'),
-            'PASSWORD': os.getenv('DB_PASSWORD', 'RAJU@2006'),
+            'PASSWORD': os.getenv('DB_PASSWORD', ''),
             'PORT': os.getenv('DB_PORT', '3306'),
             'HOST': os.getenv('DB_HOST', 'localhost'),
         }
@@ -188,9 +209,36 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'Frontend' / 'static']
-STATIC_ROOT = BACKEND_DIR / 'staticfiles'
+STATIC_ROOT = BACKEND_DIR / 'public' / 'static' if IS_VERCEL else BACKEND_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BACKEND_DIR / 'media'
+AWS_STORAGE_BUCKET_NAME = os.getenv('AWS_STORAGE_BUCKET_NAME', '')
+if IS_VERCEL and not AWS_STORAGE_BUCKET_NAME:
+    raise ImproperlyConfigured('Set AWS_STORAGE_BUCKET_NAME for persistent profile image storage on Vercel.')
+
+if AWS_STORAGE_BUCKET_NAME:
+    STORAGES = {
+        'default': {
+            'BACKEND': 'storages.backends.s3.S3Storage',
+        },
+        'staticfiles': {
+            'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
+        },
+    }
+    AWS_S3_REGION_NAME = os.getenv('AWS_S3_REGION_NAME') or None
+    AWS_S3_ENDPOINT_URL = os.getenv('AWS_S3_ENDPOINT_URL') or None
+    AWS_S3_CUSTOM_DOMAIN = os.getenv('AWS_S3_CUSTOM_DOMAIN') or None
+    AWS_DEFAULT_ACL = None
+    AWS_QUERYSTRING_AUTH = True
+    AWS_S3_FILE_OVERWRITE = False
+
+if IS_VERCEL:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SECURE_SSL_REDIRECT = True
+    SECURE_HSTS_SECONDS = 31536000
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
 LOGIN_URL = 'accounts:login'
 LOGIN_REDIRECT_URL = 'dashboard:home'
 LOGOUT_REDIRECT_URL = 'accounts:login'

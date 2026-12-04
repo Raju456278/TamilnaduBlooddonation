@@ -1,0 +1,12 @@
+pyproject.toml
+uv.lock
+.venv
+.env
+.env.*
+__pycache__
+*.py[cod]
+db.sqlite3
+media
+staticfiles
+tests
+**/tests.py
