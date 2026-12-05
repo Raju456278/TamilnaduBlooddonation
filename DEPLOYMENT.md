@@ -63,14 +63,24 @@ must not run as part of a serverless build.
 
 Create a second Vercel project from the same repository and set its **Root
 Directory** to `Frontend`. It is a static site: use no build command and set
-the output directory to `.`. Before the first deploy, change `apiBaseUrl` in
-`Frontend/static/js/config.js` to the backend's HTTPS origin plus `/api/v1`
-(for example, `https://your-backend.example/api/v1`).
+the output directory to `.`. `Frontend/static/js/config.js` uses the local
+Django server on `localhost` and the configured production backend
+(`https://tamilnadu-blooddonation-ten.vercel.app/api/v1`) everywhere else. If
+you deploy the backend under another hostname, update that production URL to
+the backend's HTTPS origin plus `/api/v1`.
 
 Set the backend's `FRONTEND_URL` to the exact deployed frontend HTTPS origin,
 then redeploy the backend so its API CORS policy allows the static site. Add
 any custom backend origin to `CSRF_TRUSTED_ORIGINS` and
 `DJANGO_ALLOWED_HOSTS` as needed.
+
+After both projects are deployed, verify these URLs return HTTP 200 JSON from
+the backend: `/api/v1/stats/`, `/api/v1/districts/`, `/api/v1/donors/`,
+`/api/v1/requests/`, and `/api/v1/blood-banks/`. Also open the frontend and
+confirm its statistics and directory pages load without a CORS or network
+error. A Vercel `FUNCTION_INVOCATION_FAILED` response indicates a backend
+runtime/configuration problem; confirm the required backend environment
+variables above are set before testing the frontend connection.
 
 ## Local checks
 

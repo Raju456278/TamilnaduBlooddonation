@@ -1,0 +1,18 @@
+<footer class="site-footer">
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-lg-4"><a class="footer-brand" href="{% url 'dashboard:home' %}">Tamil Nadu Blood Donation</a><p class="mt-3">A trusted network connecting donors, patients, hospitals and blood banks across Tamil Nadu.</p></div>
+            <div class="col-6 col-lg-2"><h6>Quick links</h6><div class="footer-links d-grid gap-2"><a href="{% url 'donors:list' %}">Find a donor</a><a href="{% url 'blood_requests:list' %}">Blood requests</a><a href="{% url 'donors:register' %}">Register as donor</a><a href="{% url 'dashboard:feedback' %}">Customer Feedback</a></div></div>
+            <div class="col-6 col-lg-2"><h6>For partners</h6><div class="footer-links d-grid gap-2">
+                <a href="{% url 'hospitals:directory' %}">Blood banks</a>
+                {% if user.is_staff %}
+                <a href="{% url 'hospitals:register' %}">Register hospital</a>
+                {% else %}
+                <span class="footer-link-disabled" aria-disabled="true">Register hospital</span>
+                {% endif %}
+            </div></div>
+            <div class="col-lg-4"><h6>Contact us</h6><p class="mb-2">Need help with a donation or blood request?</p><div class="contact-details"><a href="tel:+918838179383"><i class="bi bi-telephone me-2" aria-hidden="true"></i>8838179383</a><a href="mailto:support@tamilnadublooddonation.org"><i class="bi bi-envelope me-2" aria-hidden="true"></i>support@tamilnadublooddonation.org</a><span><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Tamil Nadu, India</span></div><div class="footer-social mt-3"><a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a></div></div>
+        </div>
+        <div class="footer-bottom mt-5 pt-3"><span>&copy; 2026 Tamil Nadu Blood Donation Management System</span><span><a href="{% url 'dashboard:privacy_policy' %}">Privacy Policy</a> <a href="{% url 'dashboard:terms_conditions' %}">Terms &amp; Conditions</a></span></div>
+    </div>
+</footer>

@@ -1,0 +1,46 @@
+{% load static %}
+<nav class="navbar navbar-expand-xl site-navbar" aria-label="Main navigation">
+    <div class="container">
+        <div class="site-header-row">
+            <a class="navbar-brand site-brand" href="{% url 'dashboard:home' %}" aria-label="Tamil Nadu Blood Donation home">
+                <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Tamil Nadu blood donation logo">
+                    <defs>
+                        <linearGradient id="brandRed" x1="12" y1="8" x2="84" y2="88" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#d9364b"/>
+                            <stop offset="1" stop-color="#a8172d"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="5" y="5" width="86" height="86" rx="25" fill="url(#brandRed)"/>
+                    <path d="M48 20C42 30 30 40 30 54a18 18 0 0 0 36 0c0-14-12-24-18-34Z" fill="#fff"/>
+                    <path d="M26 54h10l5-8 6 14 6-11 4 5h13" fill="none" stroke="#b42332" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="72" cy="22" r="8" fill="#fff"/>
+                    <path d="M72 18v8M68 22h8" stroke="#b42332" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-text">
+                    <span class="brand-kicker">TN BLOOD NETWORK</span>
+                    <span class="brand-title">TamilNadu Blood Donors</span>
+                    <span class="brand-subtitle" lang="ta">தமிழ்நாடு இரத்த தானம்</span>
+                </span>
+            </a>
+            <button class="navbar-toggler menu-button" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation"><i class="bi bi-list"></i></button>
+        </div>
+        <div class="collapse navbar-collapse site-menu" id="siteNav">
+            <ul class="navbar-nav justify-content-center align-items-center gap-lg-1">
+                <li class="nav-item"><a class="nav-link active" href="{% url 'dashboard:home' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:about' %}">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'donors:register' %}">Donate Blood</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'donors:list' %}">Find a Donor</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'blood_requests:list' %}">Blood Requests</a></li>
+                {% if user.is_authenticated %}
+                {% if user.is_staff %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:admin_dashboard' %}">Admin Dashboard</a></li>
+                {% endif %}
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="nav-link user-nav-link" href="{% url 'accounts:profile' %}"><i class="bi bi-person-circle" aria-hidden="true"></i><span>{{ user.username }}</span></a></li>
+                <li class="nav-item mt-2 mt-lg-0"><a class="btn btn-sm btn-outline-danger rounded-pill px-3" href="{% url 'accounts:logout' %}"><i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Logout</a></li>
+                {% else %}
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-sm btn-outline-danger rounded-pill px-3" href="{% url 'accounts:login' %}"><i class="bi bi-person me-1" aria-hidden="true"></i>Login / Register</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

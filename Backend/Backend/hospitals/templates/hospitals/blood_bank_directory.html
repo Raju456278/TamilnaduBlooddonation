@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Blood banks in Tamil Nadu{% endblock %}
+
+{% block content %}
+<section class="blood-bank-directory">
+    <div class="directory-heading">
+        <p class="eyebrow">Find a centre near you</p>
+        <h1>Blood banks</h1>
+        <p>Browse verified blood bank and hospital centres by district.</p>
+    </div>
+
+    <form class="filters directory-filters" method="get">
+        <label for="district">Choose your district</label>
+        <select id="district" name="district">
+            <option value="">All districts</option>
+            {% for value, label in districts %}
+                <option value="{{ value }}" {% if selected_district == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button class="button" type="submit">Find centres</button>
+    </form>
+
+    {% if invalid_district %}
+        <p class="directory-message" role="alert">Please select a valid Tamil Nadu district.</p>
+    {% endif %}
+
+    <div class="centre-list">
+        {% for centre in centres %}
+            <article class="centre-card">
+                <div class="centre-card-heading">
+                    <div>
+                        <h2>{{ centre.name }}</h2>
+                        <span class="centre-type">{{ centre.get_centre_type_display }} centre</span>
+                    </div>
+                    <span class="centre-district">{{ centre.get_district_display }}</span>
+                </div>
+                <dl>
+                    <div>
+                        <dt>Address</dt>
+                        <dd>{{ centre.address|default:"Address not provided" }}</dd>
+                    </div>
+                    <div>
+                        <dt>Phone</dt>
+                        <dd>
+                            {% if centre.phone %}
+                                <a href="tel:{{ centre.phone }}">{{ centre.phone }}</a>
+                            {% else %}
+                                Phone number not provided
+                            {% endif %}
+                        </dd>
+                    </div>
+                </dl>
+            </article>
+        {% empty %}
+            <p class="directory-message">
+                {% if selected_district and not invalid_district %}
+                    No verified centres are listed in this district yet.
+                {% else %}
+                    No verified blood bank centres are listed yet.
+                {% endif %}
+            </p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<p class="eyebrow">Live inventory</p>
+<h1>Blood bank</h1>
+<p>Find available blood units at registered hospitals.</p>
+
+<form class="filters inventory-filters" method="get">
+    <select name="blood_group">
+        <option value="">All blood groups</option>
+        {% for value, label in blood_groups %}
+            <option value="{{ value }}" {% if selected_group == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <select name="district">
+        <option value="">All districts</option>
+        {% for value, label in districts %}
+            <option value="{{ value }}" {% if selected_district == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <button class="button" type="submit">Filter</button>
+</form>
+
+{% for item in inventory %}
+    <article class="row">
+        <strong>{{ item.blood_group }}</strong>
+        <span>
+            <b>{{ item.hospital.name }}</b>
+            <small>{{ item.hospital.district }} · {{ item.hospital.phone }}</small>
+        </span>
+        <strong>{{ item.units_available }} units</strong>
+    </article>
+{% empty %}
+    <p class="empty-state">No blood units are currently listed for this filter.</p>
+{% endfor %}
+{% endblock %}

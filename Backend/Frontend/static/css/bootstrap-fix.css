@@ -1,0 +1,143 @@
+.home-hero .row,.about-section .row,.quick-actions .row,.stats-strip .row,.blood-groups .row,.emergency-section .row,.donor-section .row,.coverage-section .row{display:flex;align-items:center;gap:0;padding:0;border:0;flex-wrap:wrap}.home-hero .row>* ,.about-section .row>* ,.quick-actions .row>* ,.stats-strip .row>* ,.blood-groups .row>* ,.emergency-section .row>* ,.donor-section .row>* ,.coverage-section .row>*{border:0;padding-top:calc(var(--bs-gutter-y) * .5);padding-bottom:calc(var(--bs-gutter-y) * .5)}.home-hero .row{min-height:470px}.home-hero .col-lg-7,.home-hero .col-lg-5{flex:0 0 auto}.about-section .row{min-height:390px}.about-section .network-board{width:100%}@media(max-width:991.98px){.home-hero .row{min-height:0}.about-section .row{min-height:0}}
+
+/* Keep request actions inside the same readable column as the request list. */
+.site-main>.button{display:inline-flex;align-items:center;width:auto;max-width:100%;margin:28px max(24px, calc((100% - 1040px) / 2)) 0;}
+
+/* Prevent the header menu from being clipped when the full desktop navigation cannot fit. */
+@media(min-width:1200px) and (max-width:1399.98px){
+	.site-header-row{min-height:76px}
+	.menu-button{display:grid}
+	.site-menu{display:none!important;flex-basis:100%;width:100%;margin-top:14px;padding-top:8px;border-top:1px solid #f3eded}
+	.site-menu.show{display:block!important}
+}
+
+@media(min-width:1400px){
+	.site-header-row{align-items:center}
+	.menu-button{display:none}
+	.site-brand{position:static;transform:none;width:auto;max-width:none;flex:0 1 auto;justify-content:flex-start;text-align:left}
+	.site-brand .brand-text{align-items:flex-start}
+	.site-menu{display:flex!important;flex:1 1 auto;min-width:0;justify-content:flex-end;margin-left:20px}
+	.site-menu .navbar-nav{justify-content:flex-end;flex-wrap:wrap;row-gap:2px}
+}
+
+@media(max-width:1199.98px){
+	.site-menu .navbar-nav{width:100%;}
+}
+
+@media(max-width:767.98px){
+	.site-main>.button{display:flex;width:100%;max-width:100%;box-sizing:border-box;justify-content:center;margin:24px 0 0;}
+	.site-main>.row{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px 12px;align-items:start;}
+	.site-main>.row strong{min-width:0}
+	.site-main>.row span{grid-column:2;}
+	.site-main>.row>a{grid-column:2;justify-self:start;padding:8px 0;}
+}
+
+.site-messages{width:min(calc(100% - 48px),1040px);margin:22px auto 0;}
+.site-message{padding:13px 16px;border:1px solid #d9e3e8;border-left:4px solid #327ba8;background:#f1f7fa;color:#263b45;font-size:.92rem;}
+.site-message-success{border-color:#b9dfca;border-left-color:#2d9560;background:#effaf3;color:#205f3b;}
+.site-message-error{border-color:#f0b8be;border-left-color:#d9293f;background:#fff1f2;color:#84212d;}
+.hospital-status{font-weight:500;}
+.hospital-status-pending{color:#9a6518;}
+.hospital-status-approved{color:#247c4d;}
+.hospital-status-rejected{color:#b32638;}
+@media(max-width:575.98px){.site-messages{width:calc(100% - 36px);margin-top:16px;}}
+
+/* Final visual layer for the compact, responsive medical interface. */
+:root{--medical-red:#b42332;--medical-red-dark:#8f1d29;--medical-ink:#17232d;--medical-muted:#68757d;--medical-line:#e7ecee;--medical-surface:#f7f9f9;--medical-shadow:0 14px 36px rgba(23,35,45,.08)}
+body{background:#fff;color:var(--medical-ink)}
+.site-navbar{padding:10px 0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--medical-line);box-shadow:0 2px 12px rgba(23,35,45,.035)}
+.site-header-row{min-height:58px}
+.site-brand{gap:10px}
+.site-brand .brand-logo{width:clamp(42px,3.2vw,48px);height:clamp(42px,3.2vw,48px);display:block;flex:0 0 auto;object-fit:contain;filter:none}
+.site-brand .brand-title{font-size:clamp(1rem,1.5vw,1.24rem);letter-spacing:-.02em}
+.site-brand .brand-kicker{display:block;color:var(--medical-red);font-size:.56rem;font-weight:800;letter-spacing:.16em;line-height:1;text-transform:uppercase;margin-bottom:4px}
+.site-brand .brand-subtitle{font-size:.68rem;color:var(--medical-red);margin-top:3px}
+.site-menu .nav-link{color:#53616a;font-size:.78rem;padding:7px 8px!important}
+.site-menu .nav-link:hover,.site-menu .nav-link.active{color:var(--medical-red)}
+.site-menu .btn{font-size:.76rem;border-color:#d8aab0;color:var(--medical-red);padding:.42rem .72rem!important}
+.site-menu .btn:hover{background:var(--medical-red);border-color:var(--medical-red)}
+.menu-button{width:40px;height:40px;border-color:var(--medical-line);border-radius:8px}
+.home-hero{background:linear-gradient(120deg,#fff 0%,#fff 62%,#fff7f7 100%);padding:68px 0 74px}
+.home-hero h1,.about-section h2,.emergency-section h2,.donor-section h2,.coverage-section h2,.blood-groups h2{letter-spacing:-.04em}
+.eyebrow{color:var(--medical-red);font-size:.68rem;letter-spacing:.13em}
+.hero-lead,.section-copy{color:var(--medical-muted)}
+.home-hero .btn-danger,.donor-section .btn-danger{background:var(--medical-red);border-color:var(--medical-red)}
+.home-hero .btn-danger:hover,.donor-section .btn-danger:hover{background:var(--medical-red-dark);border-color:var(--medical-red-dark)}
+.action-card,.welcome-card,.network-board,.district-detail{border:1px solid var(--medical-line);box-shadow:var(--medical-shadow)}
+.action-card{border-radius:12px;background:#fff;transition:transform .18s ease,box-shadow .18s ease}
+.action-card:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(23,35,45,.12)}
+.stats-strip{background:#f5f7f7;border-top:1px solid var(--medical-line);border-bottom:1px solid var(--medical-line)}
+.stat-item{border-color:var(--medical-line)}
+.stat-item strong{color:var(--medical-red)}
+.emergency-panel{border-radius:14px;box-shadow:var(--medical-shadow)}
+.blood-type{border:1px solid var(--medical-line);border-radius:10px;background:#fff;box-shadow:0 5px 16px rgba(23,35,45,.04)}
+.blood-type:hover{border-color:#d58b94;box-shadow:0 10px 24px rgba(180,35,50,.1)}
+.blood-type span{color:var(--medical-red)}
+.district-option{border-color:var(--medical-line);background:#fff}
+.district-option:hover,.district-option.is-selected{border-color:var(--medical-red);color:var(--medical-red);background:#fff8f8}
+.stats-strip{position:relative;background:linear-gradient(115deg,#123f4a 0%,#185563 52%,#123f4a 100%);border-top:4px solid #fff;border-bottom:0;color:#fff;overflow:hidden}
+.stats-strip{border-top-color:#fff}
+.proof-kicker{gap:8px!important;padding-right:56px!important}
+.proof-track{pointer-events:none}
+.proof-track:hover{animation-play-state:running!important}
+.network-proof .container{width:100%;max-width:none!important;padding-left:0;padding-right:0}
+.network-proof-intro{width:100vw;max-width:none}
+.proof-track{animation-duration:12s}
+@keyframes tagline-slide{0%{transform:translateX(0)}100%{transform:translateX(-10%)}}
+.network-proof-intro{align-items:center;justify-content:center;text-align:center}.network-proof-intro p{display:none}
+.stats-strip::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.045) 50%,transparent 100%);pointer-events:none}
+.stats-strip .container,.stats-strip .row{position:relative}
+.stat-item{min-height:126px;padding:27px 18px 24px;border-right:1px solid rgba(214,168,79,.34);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stats-strip .row>:last-child .stat-item{border-right:0}
+.stat-item strong{color:#fff;font:800 2.2rem/1 'Manrope',sans-serif;text-shadow:0 2px 12px rgba(0,0,0,.18)}
+.stat-item span{display:block;margin-top:11px;color:#c8ded9;font-size:.72rem;font-weight:700;letter-spacing:.1em;line-height:1.4;text-align:center;text-transform:uppercase}
+@media(max-width:575.98px){.stat-item{min-height:104px;padding:20px 6px 18px}.stat-item strong{font-size:1.65rem}.stat-item span{margin-top:8px;color:#c8ded9;font-size:.62rem;letter-spacing:.055em;line-height:1.35}}
+@media(max-width:767.98px){.proof-track{animation-duration:9s}.proof-kicker{padding-right:36px!important}}
+@media(max-width:1199.98px){.site-menu{background:#fff}.site-menu .navbar-nav{padding:10px 0 2px}.site-menu .nav-item{border-bottom:1px solid #f1f3f3}.site-menu .nav-item:last-child{border-bottom:0}.site-menu .nav-link{padding:10px 2px!important}.site-menu .btn{margin:8px 0 10px}}
+@media(max-width:767.98px){.proof-track{animation-duration:9s}}
+@media(max-width:575.98px){.site-navbar{padding:9px 0}.site-header-row{min-height:52px}.site-brand{max-width:calc(100% - 58px);gap:8px}.site-brand .brand-logo{width:40px;height:40px}.site-brand .brand-title{font-size:1rem;line-height:1.05}.site-brand .brand-subtitle{font-size:.59rem;margin-top:3px}.home-hero{padding:48px 0 52px}.home-hero h1{font-size:clamp(2.65rem,12vw,3.7rem)}}
+
+/* Keep the bilingual identity centered while the menu remains available at every width. */
+.site-header-row{position:relative;min-height:76px;align-items:center}
+.site-brand{position:absolute;left:50%;width:max-content;max-width:calc(100% - 76px);transform:translateX(-50%);justify-content:center;text-align:center}
+.form-wrap input,.form-wrap select,.form-wrap textarea,.form-group input,.form-group select,.form-group textarea,.profile-form-grid input,.profile-form-grid select,.profile-form-grid textarea,.emergency-form input,.emergency-form select,.emergency-form textarea,.filters select,.form-control,.form-select{background:#fff!important;color:var(--medical-ink);}
+.form-group textarea,.profile-form-grid .form-group select,.file-input-box{background:#fff!important;}
+.home-hero{padding:52px 0 58px}.home-hero .row{min-height:400px}.network-proof{padding:12px 0}.quick-actions,.about-section,.blood-groups,.emergency-section,.donor-section,.coverage-section{padding-top:48px!important;padding-bottom:48px!important}.quick-actions .section-intro,.blood-groups .section-intro{margin-bottom:24px!important}.about-section .container,.donor-section .container,.coverage-section .container,.blood-groups .container,.emergency-section .container{padding-top:0!important;padding-bottom:0!important}.site-footer .container{padding-top:44px!important;padding-bottom:28px!important}.site-footer .footer-bottom{margin-top:32px!important}
+@media(max-width:767.98px){.home-hero{padding:36px 0 40px}.home-hero .row{min-height:0}.quick-actions,.about-section,.blood-groups,.emergency-section,.donor-section,.coverage-section{padding-top:32px!important;padding-bottom:32px!important}.site-footer .container{padding-top:32px!important;padding-bottom:22px!important}.site-footer .footer-bottom{margin-top:24px!important}}
+.site-brand .brand-text{align-items:center}
+.menu-button{display:grid;place-items:center;width:50px;height:44px;padding:0;margin-left:auto}
+.site-menu{display:none!important;flex-basis:100%;width:100%;border-top:1px solid #f3eded;margin-top:14px;padding-top:8px}
+.site-menu.show{display:block!important}
+.site-navbar .site-menu .navbar-nav .user-nav-link{display:inline-flex!important;width:max-content;max-width:100%;align-items:center;justify-content:flex-start;align-self:flex-start;gap:6px;white-space:nowrap!important;line-height:1.2}
+.site-navbar .site-menu .user-nav-link i{display:inline-block;flex:0 0 auto;margin:0!important}
+.site-navbar .site-menu .user-nav-link span{display:inline-block;flex:0 1 auto;min-width:0;white-space:nowrap}
+
+@media(max-width:575.98px){
+	.site-header-row{min-height:76px}
+	.site-brand{max-width:calc(100% - 66px)}
+	.site-brand .brand-title{font-size:clamp(.9rem,4.6vw,1.18rem);line-height:1.12}
+	.site-brand .brand-subtitle{font-size:clamp(.62rem,3vw,.78rem);line-height:1.35}
+	.menu-button{width:42px;height:42px}
+}
+
+/* Compact final polish: restrained hero motion and a shorter header. */
+.site-header-row{min-height:58px}
+.site-brand{position:static;left:auto;transform:none;width:auto;max-width:none;justify-content:flex-start;text-align:left}
+.site-brand .brand-text{align-items:flex-start}
+.menu-button{width:40px;height:40px}
+.home-hero{padding:56px 0 62px}
+.home-hero>.container>.row{min-height:420px}
+.hero-visual{animation:hero-float 5s ease-in-out 1s infinite}
+.hero-trust{animation:hero-copy-in .55s .2s ease-out both}
+@keyframes hero-copy-in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes hero-visual-in{from{opacity:0;transform:translateX(14px) scale(.98)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes hero-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:1199.98px){.home-hero>.container>.row{min-height:0}.home-hero{padding:52px 0 58px}}
+@media(max-width:575.98px){.site-header-row{min-height:52px}.site-brand{max-width:calc(100% - 58px)}.site-brand .brand-title{font-size:1rem;line-height:1.05}.site-brand .brand-subtitle{font-size:.59rem;line-height:1.2}.menu-button{width:40px;height:40px}.home-hero{padding:44px 0 50px}.home-hero .col-lg-7,.home-hero .col-lg-5{animation-duration:.45s}.hero-visual{animation-duration:6s}}
+@media(prefers-reduced-motion:reduce){.home-hero .col-lg-7,.home-hero .col-lg-5,.hero-trust,.hero-visual{animation:none}}
+
+.site-main>.filters.inventory-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:stretch;gap:12px;margin-top:22px;margin-bottom:28px;padding:14px;border:1px solid #e3e8eb;border-radius:8px;background:#f7f9fa;box-sizing:border-box}
+.site-main>.filters.inventory-filters select{width:100%;min-width:0;height:48px;margin:0;padding:0 14px;border:1px solid #d9e0e4;border-radius:4px;background:#fff!important;color:#263b45;font:500 .95rem 'DM Sans',sans-serif}
+.site-main>.filters.inventory-filters select:focus-visible{border-color:#327ba8;outline:3px solid rgba(50,123,168,.16);outline-offset:1px}
+.site-main>.filters.inventory-filters button{min-width:116px;min-height:48px;margin:0;padding:0 22px;border-radius:4px;font-weight:700}
+@media(max-width:575.98px){.site-main>.filters.inventory-filters{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.site-main>.filters.inventory-filters select,.site-main>.filters.inventory-filters button{width:100%;min-width:0;min-height:48px;margin:0}}
