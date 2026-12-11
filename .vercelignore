@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+.env.*
+Backend/.venv
+Backend/.env
+Backend/.env.*
+Backend/db.sqlite3
+Backend/media
+Backend/Backend
+**/__pycache__
+*.py[cod]

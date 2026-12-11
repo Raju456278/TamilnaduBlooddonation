@@ -24,8 +24,14 @@ Serve this folder in a second terminal:
 
 Open `http://localhost:5173/`. The API URL for local development is configured in `static/js/config.js`.
 
-## Separate deployment
+## Deployment
 
-Deploy this `Frontend` folder as a static site, with no build command, and set its output directory to `.`. `static/js/config.js` selects localhost for local development and the configured production Django API elsewhere. If you use a different backend hostname, update the production `apiBaseUrl` to its HTTPS URL ending in `/api/v1`. On Django, set `FRONTEND_URL` to the exact HTTPS origin of this frontend; it is added to the API's CORS allow-list.
+Deploy the repository as one Vercel project with the repository root as its
+Root Directory. The root build copies this site into the static output and
+routes API and other unmatched paths to Django. In production the frontend
+uses the same-domain `/api/v1` URL; local development continues to use the
+local Django server.
 
-For the complete Vercel project setup, backend environment variables, persistent database and media requirements, see [the deployment guide](../DEPLOYMENT.md).
+For the complete Vercel project setup, backend environment variables,
+persistent database, and media requirements, see
+[the deployment guide](../DEPLOYMENT.md).

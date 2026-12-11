@@ -131,8 +131,6 @@ CORS_ALLOWED_ORIGINS = [
     if origin.strip()
 ]
 frontend_origin = os.getenv('FRONTEND_URL', '').strip().rstrip('/')
-if IS_VERCEL and not frontend_origin:
-    raise ImproperlyConfigured('Set FRONTEND_URL to the deployed standalone frontend origin.')
 if frontend_origin and frontend_origin not in CORS_ALLOWED_ORIGINS:
     CORS_ALLOWED_ORIGINS.append(frontend_origin)
 if frontend_origin and frontend_origin not in CSRF_TRUSTED_ORIGINS:
@@ -209,7 +207,7 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'Frontend' / 'static']
-STATIC_ROOT = BACKEND_DIR / 'public' / 'static' if IS_VERCEL else BACKEND_DIR / 'staticfiles'
+STATIC_ROOT = BASE_DIR / 'public' / 'static' if IS_VERCEL else BACKEND_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BACKEND_DIR / 'media'
 AWS_STORAGE_BUCKET_NAME = os.getenv('AWS_STORAGE_BUCKET_NAME', '')
