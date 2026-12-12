@@ -8,5 +8,6 @@ Backend/.env.*
 Backend/db.sqlite3
 Backend/media
 Backend/Backend
+staticfiles
 **/__pycache__
 *.py[cod]
